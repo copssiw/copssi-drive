@@ -182,7 +182,7 @@ const araclar=[];
 for(let i=0;i<8;i++){const a=new THREE.Group();sahne.add(a);araclar.push(a)}
 const ben=new THREE.Group();sahne.add(ben);
 const dikey=new THREE.Vector3(0,1,0);let donme=0,hazir=false;
-const arabalar=[{ad:'Spor',fren:22,lisans:'CC0',fiyat:0,son:45,ivme:14,tutus:1},{ad:'Silvia',fren:26,lisans:'CC BY 4.0 · kulonee',fiyat:500,son:50,ivme:18,tutus:1.15},{ad:'F599',fren:30,lisans:'CC BY 4.0 · kulonee',fiyat:5000,son:200/3.6,ivme:24,tutus:1.3},{ad:'M3',fren:36,lisans:'CC BY-SA 4.0 · kulonee',fiyat:20000,son:280/3.6,ivme:20,tutus:1.6},{ad:'RS7',fren:33,lisans:'CC BY 4.0 · kulonee',fiyat:12000,son:240/3.6,ivme:22,tutus:1.45}];
+const arabalar=[{ad:'Spor',fren:22,lisans:'CC0',fiyat:0,son:45,ivme:14,tutus:1},{ad:'Silvia',fren:24,lisans:'CC BY 4.0 · kulonee',fiyat:5000,son:175/3.6,ivme:16,tutus:1.1},{ad:'F599',fren:26,lisans:'CC BY 4.0 · kulonee',fiyat:15000,son:185/3.6,ivme:18,tutus:1.2},{ad:'M3',fren:32,lisans:'CC BY-SA 4.0 · kulonee',fiyat:60000,son:230/3.6,ivme:26,tutus:1.35},{ad:'RS7',fren:28,lisans:'CC BY 4.0 · kulonee',fiyat:30000,son:200/3.6,ivme:20,tutus:1.25}];
 function arabaYap(kaynak,renk){
 const m=kaynak.clone(true),boyalar={},on=[],arka=[],onAd=/Front.*Wheel|^F[LR]_Wheel|^Wheel_F/,arkaAd=/BackWheels|^B[LR]_Wheel|^Wheel_R/;
 m.traverse(o=>{const ust=o.parent?o.parent.name:'';
@@ -622,13 +622,13 @@ addEventListener('resize',tusUygula);tusUygula();
 function anaMenu(){ekran('copssi drive',[['Oyna',bolgeler],['Online Şehir',()=>online()],['Garaj',()=>garaj()],['Liderlik',liderlik],[uye?'Hesabım':'Giriş / Kayıt',()=>hesap()],['Ayarlar',ayarlar]])}
 function bolgeler(){ekran('Bölgeler',[...yerler.map((y,i)=>[(i+1)+'. '+y.ad+(i<acik?' · '+y.m+' m':' · Kilitli'),()=>basla(i),i>=acik]),['Geri',anaMenu]])}
 function goster(i){boyaTumu();document.getElementById('lisans').textContent=arabalar[i].ad+' · '+arabalar[i].lisans;ben.children.forEach((c,j)=>c.visible=i===j)}
-function garaj(i=secili,mesaj){const a=arabalar[i],var_=sahip.includes(i),n=arabalar.length;
+function garaj(i=secili,mesaj){const a=arabalar[i],var_=sahip.includes(i),n=arabalar.length,sirali=arabalar.map((_,j)=>j).sort((p,q)=>arabalar[p].son-arabalar[q].son),k_=sirali.indexOf(i);
 const yazi=var_?(i===secili?'✔ SEÇİLİ':'BU ARABAYI SEÇ'):para>=a.fiyat?'SATIN AL · '+a.fiyat+' m':'🔒 '+a.fiyat+' m';
 ekran('Garaj',[[yazi,()=>{if(!var_){if(para<a.fiyat)return garaj(i,Math.ceil(a.fiyat-para)+' m daha lazım');para-=a.fiyat;sahip.push(i)}secili=i;kaydet();garaj(i,var_?'':'Yeni araban hayırlı olsun! 🎉')},var_&&i===secili],
-['◀ Önceki',()=>garaj((i+n-1)%n)],['Sonraki ▶',()=>garaj((i+1)%n)],['Geri',()=>{goster(secili);anaMenu()}]]);
+['◀ Önceki',()=>garaj(sirali[(k_+n-1)%n])],['Sonraki ▶',()=>garaj(sirali[(k_+1)%n])],['Geri',()=>{goster(secili);anaMenu()}]]);
 goster(i);if(mesaj)menu.children[1].textContent=mesaj+' · Paran: '+Math.floor(para)+' m';
 const k=document.createElement('div');k.className='kart';
-k.innerHTML='<b>'+a.ad+'</b><small>'+(i+1)+' / '+n+'</small>'+[['Hız',a.son/(320/3.6),Math.round(a.son*3.6)+' km/sa'],['Fren',a.fren/48],['Çeviklik',a.tutus/2]].map(c=>'<div class="cubuk"><span>'+c[0]+'</span><i><u style="width:'+Math.round(Math.min(1,c[1])*100)+'%"></u></i></div>').join('')+'<div class="cubuk"><span>En yüksek</span><span>'+Math.round(a.son*3.6)+' km/sa</span></div>';
+k.innerHTML='<b>'+a.ad+'</b><small>'+(k_+1)+' / '+n+'</small>'+[['Hız',a.son/(320/3.6),Math.round(a.son*3.6)+' km/sa'],['Fren',a.fren/48],['Çeviklik',a.tutus/2]].map(c=>'<div class="cubuk"><span>'+c[0]+'</span><i><u style="width:'+Math.round(Math.min(1,c[1])*100)+'%"></u></i></div>').join('')+'<div class="cubuk"><span>En yüksek</span><span>'+Math.round(a.son*3.6)+' km/sa</span></div>';
 const [al,once,sonra]=menu.querySelectorAll('button');al.className='al';menu.insertBefore(k,al);
 const r=document.createElement('div');r.className='sira';menu.insertBefore(r,al);r.append(once,sonra)
 if(var_){const o=document.createElement('button');o.textContent='🎨 Özelleştir';o.onclick=()=>{sesBaslat();secili=i;kaydet();atolye()};menu.insertBefore(o,al.nextSibling)}}
